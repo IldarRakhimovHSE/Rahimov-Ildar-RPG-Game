@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#120f1d">
+  <title>Арена заката — RPG-поединки</title>
+  <link rel="icon" href="web/art/Warrior.png">
+  <link rel="stylesheet" href="web/style.css">
+  <script defer src="src/game.js"></script>
+  <script defer src="web/app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="#ffbc58" d="M2 1h6v2h2v2h2v2h2v2h2v2h2V9h2V7h2V5h2V3h2V1h5v6h-2v2h-2v2h-2v2h-2v2h-2v2h-2v2h2v2h2v-3h3v-2h2v4h-2v3h2v2h3v5h-5v-3h-2v-2h-3v2h-4v-2h2v-3h-2v-2h-2v2h-2v3h2v2h-4v-2H8v2H6v3H1v-5h3v-2h2v-3H4v-4h2v2h3v3h2v-2h2v-2h-2v-2H9v-2H7v-2H5V9H3V7H2z"/></svg>Арена заката</h1>
+      <div class="tools">
+        <label class="seed">Бой № <input id="seed" type="number" min="0" max="999999" value="42" aria-label="Номер боя"></label>
+        <button id="shuffle" class="square" aria-label="Новый номер боя" title="Новый номер боя">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3.2" d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01"/></svg>
+        </button>
+        <button id="rules"><span class="question">?</span> Правила</button>
+      </div>
+    </header>
+    <section class="arena" aria-label="Поле боя">
+      <div class="stage">
+        <div class="hud"><span id="round">Раунд 0</span><span id="turn">Ход 0</span></div>
+        <div id="fighters"></div>
+        <div id="victory" role="status" hidden></div>
+      </div>
+      <div class="controls">
+        <button id="start" class="primary">Начать бой</button>
+        <button id="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14l10-7zM19 5v14"/></svg>Один ход</button>
+        <button id="reset" class="square" title="Вернуть исходный состав и тот же номер боя" aria-label="Начать заново"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button>
+        <div class="rates" aria-label="Скорость боя">
+          <button data-rate="1" aria-pressed="true">1×</button><button data-rate="2" aria-pressed="false">2×</button><button data-rate="4" aria-pressed="false">4×</button>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="heading">
+        <h2>Участники</h2>
+        <label class="count">Бойцов
+          <select id="count"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select>
+        </label>
+      </div>
+      <div id="cards"></div>
+    </section>
+    <section class="journal">
+      <div class="heading">
+        <h2>Журнал боя</h2>
+        <button id="download" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Скачать .txt</button>
+      </div>
+      <ol id="history" aria-live="polite" aria-relevant="additions"></ol>
+      <p id="hint">Выберите классы бойцов и начните бой или сделайте один ход.</p>
+    </section>
+  </main>
+  <dialog id="help" aria-labelledby="helpTitle">
+    <form method="dialog"><button aria-label="Закрыть" class="square">×</button></form>
+    <h2 id="helpTitle">Правила арены</h2>
+    <p>Выберите от двух до шести бойцов и задайте классы в карточках. Все ходят по очереди. Выигрывает последний оставшийся в бою.</p>
+    <p>Цель — соперник с наименьшим здоровьем. Боец движется к нему и атакует, если хватает дальности. На одной клетке удар удваивается, а цель сдвигается вправо.</p>
+    <p>Блок переносит урон на оружие. Уклонение полностью отменяет урон. Если прочность ниже 30%, оружие наносит половину обычного урона. Сломанное оружие сменяется ножом, затем остаётся рука.</p>
+    <p>Чтобы сменить состав, нажмите кнопку сброса ↶. Одинаковые номер боя и состав дают одинаковые ходы. Кубик меняет номер. Пробел запускает и приостанавливает бой, стрелка вправо выполняет один ход.</p>
+  </dialog>
+  <template id="card">
+    <article>
+      <div class="profile">
+        <img alt="">
+        <div class="identity"><strong></strong><small></small></div>
+        <select></select>
+      </div>
+      <div class="stat health"><span>Жизнь</span><i><b></b></i><output></output></div>
+      <div class="stat mana"><span>Мана</span><i><b></b></i><output></output></div>
+      <div class="gear"><span></span><output></output></div>
+    </article>
+  </template>
+</body>
+</html>

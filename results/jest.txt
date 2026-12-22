@@ -1,0 +1,11 @@
+----------|---------|----------|---------|---------|-------------------
+File      | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+----------|---------|----------|---------|---------|-------------------
+All files |     100 |    99.09 |     100 |     100 |                   
+ game.js  |     100 |    99.09 |     100 |     100 | 423               
+----------|---------|----------|---------|---------|-------------------
+Test Suites: 1 passed, 1 total
+Tests:       42 passed, 42 total
+Snapshots:   0 total
+Time:        0.767 s, estimated 1 s
+Ran all test suites.

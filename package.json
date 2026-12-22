@@ -1,0 +1,30 @@
+{
+  "name": "rpg-arena",
+  "version": "1.0.0",
+  "description": "Итоговое задание по JavaScript. RPG-персонажи и поединки",
+  "private": true,
+  "main": "src/game.js",
+  "scripts": {
+    "start": "node demo.js",
+    "test": "jest --coverage --runInBand",
+    "lint": "eslint src web tests demo.js eslint.config.js"
+  },
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "devDependencies": {
+    "eslint": "10.17.0",
+    "jest": "30.5.2"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "collectCoverageFrom": [
+      "src/**/*.js"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "lines": 70
+      }
+    }
+  }
+}

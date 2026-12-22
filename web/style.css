@@ -1,0 +1,176 @@
+@font-face {font-family:Pixel;src:url(fonts/press-start-2p-cyrillic-400.woff2);unicode-range:U+0400-052F}
+@font-face {font-family:Pixel;src:url(fonts/press-start-2p-latin-400.woff2);unicode-range:U+0000-00FF}
+@font-face {font-family:Manrope;src:url(fonts/manrope-cyrillic-400.woff2);unicode-range:U+0400-052F}
+@font-face {font-family:Manrope;src:url(fonts/manrope-latin-400.woff2);unicode-range:U+0000-00FF}
+@font-face {font-family:Manrope;font-weight:700;src:url(fonts/manrope-cyrillic-700.woff2);unicode-range:U+0400-052F}
+@font-face {font-family:Manrope;font-weight:700;src:url(fonts/manrope-latin-700.woff2);unicode-range:U+0000-00FF}
+
+:root {
+  color-scheme: dark;
+  --edge: #453857;
+  --ink: #fff3df;
+  --faint: #b6a9c8;
+  --gold: #ffbf62;
+  --card: #211b30;
+  font: 15px Manrope, sans-serif;
+  color: var(--ink);
+  background: #110f1c;
+}
+* {box-sizing: border-box}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 50% 0%, #35203c 0%, transparent 65%);
+}
+main {width: min(1120px, 93%); margin: 0 auto; padding: 26px 0 50px}
+header, .heading, .tools, .controls, h1, button, .hud, .profile, .gear, .rates, .count {
+  display: flex;
+  align-items: center;
+}
+header, .heading, .gear {justify-content: space-between}
+header {padding: 0 2px 21px; gap: 14px}
+h1, h2 {margin: 0}
+h1 {font: 400 clamp(16px, 2vw, 23px)/1.3 Pixel, monospace; gap: 15px; text-shadow: 0 3px #a44b41}
+h1 svg {width: 35px; filter: drop-shadow(0 3px #923f37)}
+h2 {font-size: 21px; letter-spacing: -.5px}
+button, select, input {
+  border: 1px solid var(--edge);
+  color: var(--ink);
+  background: #2c253d;
+  border-radius: 7px;
+  padding: 0 13px;
+  font: 700 14px Manrope, sans-serif;
+  height: 40px;
+}
+button, select {cursor: pointer}
+button {gap: 8px; justify-content: center}
+button:not(:disabled):hover, select:not(:disabled):hover {border-color: var(--gold); filter: brightness(1.14)}
+button:active:not(:disabled) {transform: translateY(1px)}
+button:disabled {opacity: .45; cursor: default}
+select:disabled, input:disabled {opacity: 1; cursor: default; color: var(--faint)}
+:focus-visible {outline: 3px solid var(--gold); outline-offset: 3px}
+button svg {width: 19px; height: 19px; stroke: currentColor; fill:none; stroke-width: 2; stroke-linecap:round; stroke-linejoin:round}
+.square {padding: 0; width: 40px}
+.question {border: 1.5px solid; border-radius: 50%; width: 18px; font-size: 12px; line-height: 16px}
+.tools {gap: 7px}
+.seed {font-size: 14px; color: var(--faint)}
+input {appearance: textfield; width: 80px; padding: 0 6px; text-align: center; margin-left: 5px; color: var(--gold)}
+input::-webkit-inner-spin-button {appearance: none}
+#shuffle {margin-right: 9px}
+.arena, article, .journal {border: 1px solid var(--edge); background: var(--card); border-radius: 12px}
+.arena {overflow: hidden; box-shadow: 0 12px 42px #0807124d}
+.stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 540/150;
+  background: #261c38 url(art/valley.png) center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+  overflow: hidden;
+}
+.hud {position: absolute; left: 14px; top: 13px; gap: 12px; background: #171127da; color: #ffeecc; border: 1px solid #ffffff30; border-radius: 6px; padding: 6px 12px; font-weight: 700; font-size: 13px}
+#turn {padding-left: 12px; border-left: 1px solid #ffffff45; color: #e1cee9}
+.unit {position: absolute; bottom: 17%; translate: -50% 0; width: 8.4%; transition: left .32s ease, opacity .35s}
+.unit::before {content: ''; position: absolute; bottom: -3px; left: 9%; width: 84%; height: 11%; background: #100c20aa; border-radius: 50%}
+.unit img {position: relative; width: 100%; display: block; transform: scaleX(var(--side, 1)); filter: drop-shadow(0 3px #180e29)}
+.unit span {position: absolute; bottom: 105%; left: 50%; translate: -50% 0; color: white; background: #160f24ed; border-radius: 4px; padding: 3px 8px; font-size: 13px; font-weight: 700; box-shadow: 0 2px var(--tint)}
+.unit.active span {color: var(--gold); box-shadow: 0 2px var(--gold)}
+.unit.active img {animation: lunge .28s}
+.unit.hit img {animation: hit .32s}
+.unit.dead {opacity: 0}
+@keyframes lunge {50% {translate: calc(10px * var(--side)) -5px}}
+@keyframes hit {45% {filter: brightness(3); translate: 0 -4px}}
+#victory {position: absolute; top: 27%; left: 50%; translate:-50% -50%; font: 14px/1.65 Pixel, monospace; width: max-content; max-width:90%; text-align:center; color: #ffd98e; padding: 13px 18px; background: #1f142ef2; border: 2px solid var(--gold)}
+.controls {gap: 10px; padding: 13px 16px; background: #211a30}
+.controls > button {height: 44px}
+.primary {min-width: 174px; background: var(--gold); color:#2c1720; box-shadow: inset 0 -3px #dc7933; border: 1px solid #ffcf82; font-size:16px}
+.primary::before {content:''; width:0; height:0; border:6px solid transparent; border-left:10px solid; margin-right:-4px}
+.primary.playing::before {border:0; border-inline:4px solid; width:4px; height:13px; margin-right:0}
+#next {padding-inline:18px}
+#reset {width:44px}
+.rates {margin-left:auto; padding:3px; background:#151020; border-radius:7px}
+.rates button {height:32px; color:var(--faint); background:none; border:0; border-radius:5px}
+.rates button[aria-pressed="true"] {color:var(--gold); background:#41334c}
+.heading {margin: 20px 0 12px}
+.count {gap:9px; font-size:14px; color:var(--faint)}
+select {padding: 0 7px; height: 34px}
+#cards {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px}
+#cards.even {grid-template-columns:repeat(2,minmax(0,1fr))}
+article {padding:15px 17px; border-top: 2px solid var(--tint)}
+article.active {border-color:var(--gold)}
+article.dead {filter: grayscale(1); opacity:.63}
+.profile {gap:11px; margin-bottom:12px}
+.profile img {width:48px; height:48px; border:1px solid #514264; border-radius:7px; image-rendering:pixelated; background: #151020}
+.identity strong {display:block; font-size:17px; line-height:1.25}
+.identity small, .stat span, .gear {color:var(--faint); font-size:13px}
+.profile select {margin-left:auto; font-size:13px; max-width:46%; text-overflow:ellipsis}
+.stat {display:grid; grid-template-columns:48px 1fr 86px; gap:9px; align-items:center; margin-top:5px}
+.stat i {height:8px; background:#100d1c; overflow:hidden; border-radius:2px}
+.stat b {display:block; height:100%; background:#f36c71; transition:width .2s}
+.mana b {background:#76aeff}
+output {font-variant-numeric:tabular-nums; text-align:right; color:var(--ink); font-size:13px}
+.gear {margin-top:11px; padding-top:9px; border-top:1px solid #3b304c}
+.gear span {color:var(--gold);font-weight:700}
+.journal {margin-top:18px; padding:13px 18px 16px}
+.journal .heading {margin:0 0 10px}
+#download {color:var(--gold); background:transparent; border:0; padding:0; height:30px}
+#history {margin:0; padding:0; max-height:215px; overflow:auto; list-style:none; font-size:14px}
+#history li {display:flex; gap:15px; padding:9px 0; line-height:1.5; border-top:1px solid #40334c}
+#history b {min-width:66px; color:var(--gold)}
+#hint {color:var(--faint); margin:0 0 3px}
+dialog {width:min(500px,90vw); color:var(--ink); border:1px solid #75577f; border-radius:14px; background:var(--card); padding:24px; line-height:1.6}
+dialog button {float:right; font-size:22px}
+dialog::backdrop {background:#0b0918cb}
+@media (max-width:1000px) {
+  .profile {gap:6px}
+  .profile img {width:36px;height:36px}
+  article {padding:10px}
+  #cards {gap:8px}
+  .stat {gap:4px}
+}
+@media (max-width:850px) {
+  #cards, #cards.even {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stage {min-height:226px;background-size:cover}
+  .unit {width:10.5%}
+  .unit span {font-size:11px;padding:2px 4px}
+  .controls {gap:5px;padding:10px}
+  .primary {min-width:148px}
+}
+@media (max-width:680px) {
+  header {flex-direction:column; padding-bottom:13px}
+  main {padding-top:15px}
+  .tools {width:100%}
+  #rules {margin-left:auto}
+  .controls {flex-wrap:wrap; gap:8px}
+  .controls > button {height:39px}
+  .primary {flex:1;min-width:120px;font-size:14px;padding:0 8px}
+  #next {padding-inline:10px}
+  #reset {width:38px}
+  .rates {width:100%}
+  .rates button {flex:1;height:27px}
+  .hud {font-size:11px;left:7px;top:7px;padding:4px 9px}
+  #victory {font-size:10px;top:31%}
+  .unit {width:min(15%,72px)}
+  .unit span {font-size:10px}
+  #cards, #cards.even {grid-template-columns:1fr}
+  article {padding:12px 15px}
+  .heading {margin:13px 0 9px}
+  .profile {gap:11px;margin-bottom:6px}
+  .gear {padding-top:5px;margin-top:7px}
+  .journal {padding:12px}
+  h2 {font-size:18px}
+}
+@media (max-width:375px) {
+  .unit span {font-size:9px;padding:2px}
+  .tools {gap:4px}
+  .seed {font-size:13px}
+  input {width:68px}
+  #rules {padding:0 7px}
+  .controls {gap:5px;padding:7px}
+  .controls > button {font-size:13px}
+  #next {padding-inline:6px}
+  .profile {gap:6px}
+  .journal .heading {flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:reduce) {
+  * {animation:none!important;transition:none!important}
+}
